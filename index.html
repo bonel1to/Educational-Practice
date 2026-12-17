@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прогноз явки | Учебная практика</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f9;--paper:#fff;--ink:#172538;--muted:#5e6b7b;--line:#dce2e9;--blue:#245ac7;--light:#edf3ff;--warning:#805710;--warn-bg:#fff7e6;--green:#176547}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}a{color:var(--blue)}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}button,input,select,.button{border-radius:8px}button,.button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 15px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-weight:600}button:hover:not(:disabled),.button:hover{border-color:var(--blue);color:var(--blue)}.primary{background:var(--blue);border-color:var(--blue);color:white}.primary:hover:not(:disabled){background:#194aa9;color:white}input,select{width:100%;min-height:44px;padding:9px 11px;border:1px solid #b9c3cf;background:white;color:var(--ink)}input:disabled{background:#f2f4f7;color:#526174}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #9dbcf8;outline-offset:3px}.wrap{max-width:1060px;margin:auto;padding:0 24px}header{background:white;border-bottom:1px solid var(--line)}.masthead{padding-top:30px;padding-bottom:24px;display:flex;justify-content:space-between;align-items:start;gap:20px}.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--blue)}h1{font-size:28px;line-height:1.2;letter-spacing:-.03em;margin:7px 0 8px}p{margin:0 0 12px}.muted,.small{color:var(--muted)}.small{font-size:13px}.badge{display:inline-block;background:var(--light);color:var(--blue);border-radius:6px;padding:5px 9px;font-size:12px;font-weight:600;white-space:nowrap}nav{display:flex;gap:5px;flex-wrap:wrap;padding-bottom:14px}nav a{padding:9px 14px;border-radius:7px;text-decoration:none;color:var(--muted);font-size:14px}nav a[aria-current=page]{background:var(--light);color:var(--blue);font-weight:700}main{padding-top:22px;padding-bottom:30px}.stage{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px;padding:12px 16px;border:1px solid var(--line);border-radius:9px;background:white}.stage p{margin:0}.stage strong{font-size:14px}.stage button{font-size:13px;min-height:38px;padding:7px 12px}h2{font-size:24px;letter-spacing:-.025em;line-height:1.25;margin:0 0 8px}h2:focus{outline:none}h3{font-size:17px;margin:0 0 14px}.intro{margin-bottom:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{padding:24px;background:white;border:1px solid var(--line);border-radius:12px}.card+.card,.stack{margin-top:18px}.grid>.card+.card{margin-top:0}.field{display:block;margin-bottom:16px}.field>span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}.field .small{display:block;margin-top:5px;font-weight:400}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.result{background:var(--light);border-color:#d5e0f6;display:flex;flex-direction:column;justify-content:center}.metric{font-size:64px;font-weight:700;line-height:1.1;letter-spacing:-.055em;margin:12px 0}.metric small{font-size:20px;letter-spacing:0;font-weight:500}.result p{margin-bottom:7px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{background:white;border:1px solid var(--line);border-radius:10px;padding:22px}.stat strong{font-size:34px;display:block;margin:8px 0;letter-spacing:-.03em}.stat span{font-size:14px;color:var(--muted)}.message{padding:12px 15px;border-radius:8px;background:var(--light);color:#28466f;margin:16px 0}.message.warning{background:var(--warn-bg);color:var(--warning)}.message.success{background:#eaf5ee;color:var(--green)}#notice{margin:0 0 20px}dl{margin:0}dl div{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding:10px 0}dl div:last-child{border:0}dt{color:var(--muted)}dd{margin:0;font-weight:600;text-align:right}details{margin-top:20px}summary{cursor:pointer;color:var(--blue);font-size:14px}details .actions{margin-top:10px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line);padding:0 10px 10px}td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:middle}td:first-child,th:first-child{padding-left:0}td input{min-width:76px;width:86px;padding:7px 8px;font-size:14px}td small{display:block;color:var(--muted)}tr:last-child td{border-bottom:0}.formula{font-size:22px;font-weight:600;padding:18px;background:var(--bg);border-radius:8px;margin:15px 0}.rules{padding-left:20px;margin:0}.rules li{margin:10px 0}.note-line{display:flex;justify-content:space-between;gap:15px;align-items:center;padding-top:12px;font-size:13px;color:var(--muted)}.text-button{border:0;background:none;color:var(--muted);padding:6px 0;font-size:13px;min-height:36px;font-weight:400}.text-button:hover:not(:disabled){text-decoration:underline}footer{border-top:1px solid var(--line);padding:18px 0 25px;color:var(--muted);font-size:13px}[hidden]{display:none!important}
+@media(max-width:700px){.wrap{padding-left:16px;padding-right:16px}.masthead{padding-top:23px}.masthead>.badge{display:none}h1{font-size:24px}.grid,.fields{grid-template-columns:1fr}.grid>.card+.card{margin-top:0}.card{padding:20px}.metric{font-size:56px}.stage{align-items:flex-start}.stage .small{max-width:210px}.summary{gap:8px}.stat{padding:14px 10px}.stat strong{font-size:25px}.stat span{font-size:12px}nav{gap:0}nav a{padding:8px 10px}.actions>.button,.actions>button{flex-grow:1}.note-line{align-items:flex-start}.formula{font-size:18px}}
+.summary + .card{margin-top:18px}.summary{grid-template-columns:repeat(3,minmax(0,1fr))}.stat span{overflow-wrap:anywhere}
+
+:root{--bg:#f6f7f2;--ink:#172e27;--line:#dfe4dc;--blue:#19614c;--light:#e6f1e9;--muted:#607169}
+.wrap{max-width:970px}
+.top,.brand{display:flex;align-items:center;gap:12px}
+.top{justify-content:space-between;min-height:76px}
+.brand{font-size:23px;font-weight:750;letter-spacing:-1px}
+nav{padding:0}
+nav a{font-weight:500}
+a{text-underline-offset:4px}
+.stage{background:transparent;border:0;padding:24px 0 0;margin-bottom:22px}
+.stage strong{display:inline-flex;align-items:center;gap:8px;color:var(--blue)}
+.stage strong:before{content:'';width:8px;height:8px;border-radius:50%;background:#48a27a}
+.stage span{margin-left:15px}
+h2{font-size:clamp(28px,4vw,36px);letter-spacing:-.04em;overflow-wrap:anywhere}
+.intro{margin-bottom:24px}
+.grid{grid-template-columns: minmax(0, .85fr) minmax(0,1.15fr)}
+.card,.stat{border-radius:18px;padding:26px}
+.grid+.card{margin:18px 0 38px}
+#forecast-form{display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+#forecast-form .field{margin-bottom:7px}
+#registrations{font-weight:600;font-size:28px;padding:9px 16px}
+#forecast-form a{font-size:14px;text-align:center;margin-top:16px}
+#save-forecast{margin-top:12px;min-height:48px}
+#saved-note:empty{display:none}
+.primary:hover:not(:disabled){background:#103f32}
+.result{background:#123e34;color:white;border:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;padding:30px}
+.result a,.result p,.result .message{grid-column:1/-1;margin:0;font-size:14px}
+.result p{color:#d2e6df;border-top:1px solid #ffffff30;padding-top:16px}
+.result a{color:#d6ffa3;font-weight:600}
+.metric{font-size:72px;margin:6px 0;color:#d6ffa3;overflow-wrap:anywhere}
+.metric small{display:block;color:white;font-size:17px}
+#seats{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:156px;width:100%;justify-self:end}
+#seats i{aspect-ratio:1;border-radius:50%;background:#d6ffa3}
+#seats .empty{background:#ffffff30}
+.history dl{display:flex;flex-wrap:wrap;gap:18px 26px}
+.history dl div{display:block;padding:0;border:0}
+.history dt{font-size:13px}
+.history dd{text-align:left;margin-top:4px}
+.history details{border-top:1px solid var(--line);padding-top:14px}
+details{margin-top:0}details[open] summary{margin-bottom:16px}
+section{padding-bottom:30px}
+@media(max-width:740px){.top{flex-wrap:wrap;padding:14px 0}.top nav{order:3;width:100%;flex-wrap:nowrap;overflow:auto}.top nav a{white-space:nowrap;font-size:13px;padding:8px}.grid{grid-template-columns:1fr}.stage span{display:none}.stage button{padding:6px 8px}.card{padding:20px}.stat{padding:14px 10px}.result{grid-template-columns:1fr 42%}#seats{gap:4px}.metric{font-size:54px}.stage strong{font-size:13px}.history dl{gap:14px 20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#184e40"/><path d="M8 21V15M16 21V8M24 21V12" stroke="#dcffa0" stroke-width="4" stroke-linecap="round"/></svg> Явка</div>
+<nav aria-label="Разделы"><a href="#forecast">Прогноз</a><a href="#event">Мероприятие</a><a href="#compare">Сравнение</a><a href="#about">Как считаем</a></nav>
+<button id="reset" class="text-button" type="button">↺ Сбросить</button></div>
+</div></header>
+<main class="wrap">
+<div class="stage"><div><strong id="stage-label"></strong><span class="small">Учебный пример</span></div><button id="finish-event" type="button">Перейти к итогам</button></div>
+<div id="notice" class="message" role="status" aria-live="polite" hidden></div>
+<section data-screen="forecast" aria-labelledby="forecast-heading">
+<div class="intro"><h2 id="forecast-heading" tabindex="-1" data-event-name>Учебная встреча</h2><p class="muted" id="event-context"></p></div>
+<div class="grid">
+<form id="forecast-form" class="card" novalidate>
+<label class="field"><span>Количество регистраций</span><input id="registrations" type="number" min="0" step="1" inputmode="numeric" value="120" required></label>
+<div id="new-type" class="message warning" hidden>Новый тип мероприятия. Проверьте прогноз.</div>
+<p class="small">Прогноз обновляется при вводе.</p>
+<button id="save-forecast" class="primary" type="submit">Сохранить прогноз →</button>
+<p id="saved-note" class="small"></p>
+<a href="#event">Карточка мероприятия</a>
+</form>
+<div class="card result" aria-live="polite">
+<div>Прогноз явки<div class="metric"><span id="forecast-value">93</span> <small id="forecast-unit">человека</small></div></div>
+<div id="seats" aria-hidden="true"></div>
+<div id="forecast-problem" class="message warning" hidden></div>
+<p id="forecast-caption"></p>
+<a href="#about">Как считается прогноз ↗</a>
+</div></div>
+<div class="card history"><h3>По прошлым мероприятиям</h3><dl><div><dt>Период</dt><dd id="history-period"></dd></div><div><dt>Полных мероприятий</dt><dd id="history-count"></dd></div><div><dt>Пришли по регистрации</dt><dd id="history-attendance"></dd></div><div><dt>Неявка зарегистрированных</dt><dd id="history-noshow"></dd></div><div><dt>Без регистрации, в среднем</dt><dd id="history-walkins"></dd></div></dl><details><summary>Указать прогноз вручную</summary><p class="small stack">Можно сохранить свою оценку, если исторических данных недостаточно.</p><label class="field"><span>Ожидаемая явка, человек</span><input id="manual-value" type="number" min="0" step="1" inputmode="numeric" placeholder="Например, 90"></label><button id="save-manual" type="button">Сохранить ручную оценку</button></details></div>
+</section>
+<section data-screen="compare" aria-labelledby="compare-heading" hidden>
+<div class="intro"><h2 id="compare-heading" tabindex="-1">Сравнение с фактом</h2><p class="muted" data-event-name></p></div>
+<div class="summary"><div class="stat"><span>Сохранённый прогноз</span><strong id="compare-forecast">-</strong><span>человек</span></div><div class="stat"><span>Фактическая явка</span><strong id="compare-fact">-</strong><span>человек</span></div><div class="stat"><span>Ошибка прогноза</span><strong id="compare-error">-</strong><span id="compare-error-unit">процентов</span></div></div>
+<div class="card"><p id="compare-status" class="message"></p><p id="compare-saved" class="small"></p><p id="compare-explanation" class="small"></p><div class="actions"><a class="button primary" href="#event">Записать итоги</a><a class="button" href="#about">Как считается прогноз</a></div></div>
+</section>
+<section data-screen="event" aria-labelledby="event-heading" hidden>
+<div class="intro"><h2 id="event-heading" tabindex="-1">Мероприятие и история</h2><p class="muted"></p></div>
+<form id="event-form" novalidate>
+<div class="card"><h3>Карточка мероприятия</h3><div class="fields"><label class="field"><span>Название</span><input id="event-name" type="text" maxlength="100"></label><label class="field"><span>Дата и время</span><input id="event-date" type="datetime-local"></label><label class="field"><span>Тип мероприятия</span><input id="event-type" type="text" maxlength="60" list="types"><datalist id="types"><option value="Лекция"><option value="Практикум"><option value="Выставка"></datalist></label><label class="field"><span>Помещение</span><input id="event-room" type="text" maxlength="100" placeholder="Уточнить"></label></div><p id="event-lock" class="small"></p><a class="button" href="#forecast">Прогноз</a></div>
+<div class="card"><h3>Итоги мероприятия</h3><p id="fact-hint" class="small"></p><div class="fields"><label class="field"><span>Регистраций</span><input id="fact-registrations" type="number" min="0" step="1" inputmode="numeric"></label><div></div><label class="field"><span>Пришли по регистрации</span><input id="arrived" type="number" min="0" step="1" inputmode="numeric" placeholder="Не заполнено"></label><label class="field"><span>Пришли без регистрации</span><input id="walkins" type="number" min="0" step="1" inputmode="numeric" placeholder="Не заполнено"></label></div><dl><div><dt>Всего пришли</dt><dd id="fact-total">-</dd></div><div><dt>Неявка зарегистрированных</dt><dd id="fact-noshow">-</dd></div></dl><div class="actions"><button id="save-facts" class="primary" type="submit">Сохранить итоги и сравнить</button></div><p class="small stack">Пустое поле - неизвестное значение. Введите 0, если никто не пришёл.</p></div>
+</form>
+<div class="card"><details><summary>Изменить историю мероприятий</summary><p class="small">Числа можно изменить. Неполные записи не участвуют в прогнозе.</p><div class="table-wrap"><table><thead><tr><th>Мероприятие</th><th>Регистраций</th><th>Пришли по регистрации</th><th>Без регистрации</th><th>Всего</th></tr></thead><tbody id="history-rows"></tbody></table></div><p class="small stack">Прогнозы до этих мероприятий не фиксировались. Ошибку для них рассчитать нельзя.</p></details></div>
+</section>
+<section data-screen="about" aria-labelledby="about-heading" hidden>
+<div class="intro"><h2 id="about-heading" tabindex="-1">Как считается прогноз</h2><p class="muted">Простая оценка по прошлой явке.</p></div>
+<div class="card"><h3>Формула</h3><p>Новые регистрации × доля пришедших по регистрации в истории + среднее число пришедших без регистрации.</p><div class="formula" id="formula-example">120 × 178 / 240 + 12 / 3 = 93 человека</div><p class="small">Результат округляется вверх до целого. Показаны текущие данные карточки и истории.</p><h3 class="stack">Ограничения</h3><ul class="rules"><li>Нужно минимум 3 полных мероприятия с ненулевой суммой регистраций.</li><li>Тип и время не меняют формулу в этой версии.</li><li>Для нового типа показывается предупреждение.</li><li>Прогноз приблизительный и не гарантирует явку.</li><li>Ошибка после мероприятия: модуль разности прогноза и факта / факт × 100%.</li><li>При нулевой явке ошибка указывается в людях.</li></ul><div class="actions"><a class="button primary" href="#forecast">Понятно - к прогнозу</a></div></div>
+</section>
+<noscript><p class="message warning">Для работы прототипа включите JavaScript в браузере.</p></noscript>
+</main>
+<script>
+'use strict';
+const KEY = 'educational-practice-attendance-v1';
+const $ = id => document.getElementById(id);
+const number = value => String(value).trim() === '' ? null : Number.isSafeInteger(Number(value)) && Number(value) >= 0 ? Number(value) : NaN;
+const format = value => new Intl.NumberFormat('ru-RU', {maximumFractionDigits:2}).format(value);
+const people = n => {const a=n%100,b=n%10;return a>=11&&a<=14?'человек':b===1?'человек':b>=2&&b<=4?'человека':'человек'};
+const dateText = value => {const d = new Date(value);return Number.isNaN(d.getTime()) ? '-' : d.toLocaleString('ru-RU', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};
+function initialState(){
+ const d = new Date();d.setDate(d.getDate()+1);d.setHours(16,0,0,0);
+ const localDate = new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+ return {version:1, stage:'before', saved:null, finalized:false, event:{name:'Учебная встреча',date:localDate,type:'Лекция',room:'',registrations:'120',arrived:'',walkins:''},history:[
+ {id:'E-01',name:'Карьера в IT',date:'18.09.2026',type:'Лекция',r:'80',p:'60',w:'4'},
+ {id:'E-02',name:'Первый проект',date:'16.10.2026',type:'Лекция',r:'100',p:'70',w:'5'},
+ {id:'E-03',name:'Командная работа',date:'13.11.2026',type:'Практикум',r:'60',p:'48',w:'3'}]};
+}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s?.version===1&&s.event&&s.history?.length===3&&['before','after'].includes(s.stage))return s}catch{}return initialState()}
+let state=load();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{tell('Браузер не разрешил сохранение. Данные останутся до закрытия страницы.','warning')}}
+function tell(message,tone=''){const el=$('notice');el.textContent=message;el.className='message '+tone;el.hidden=!message}
+function setText(id,value){$(id).textContent=value}
+function setValue(id,value){if(document.activeElement!==$(id))$(id).value=value??''}
+function stats(){
+ const rows=state.history.map(row=>{const r=number(row.r),p=number(row.p),w=number(row.w);return {...row,r,p,w,complete:[r,p,w].every(Number.isFinite)&&p<=r}});
+ const complete=rows.filter(row=>row.complete);
+ return {rows,complete,n:complete.length,r:complete.reduce((s,x)=>s+x.r,0),p:complete.reduce((s,x)=>s+x.p,0),w:complete.reduce((s,x)=>s+x.w,0)};
+}
+function forecast(){
+ const h=stats(),r=number(state.event.registrations);
+ if(r===null||!Number.isFinite(r))return {h,error:'Укажите целое неотрицательное число регистраций.'};
+ if(h.n<3)return {h,error:`Недостаточно данных: нужно минимум 3 полных мероприятия, сейчас ${h.n}.`};
+ if(h.r===0)return {h,error:'Недостаточно данных: в истории нет регистраций для расчёта.'};
+ return {h,value:Math.ceil(r*h.p/h.r+h.w/h.n)};
+}
+function facts(){const r=number(state.event.registrations),p=number(state.event.arrived),w=number(state.event.walkins);return {r,p,w,empty:[r,p,w].some(v=>v===null),valid:[r,p,w].every(Number.isFinite)&&p<=r,total:p+w}}
+function go(screen){if(location.hash==='#'+screen)route();else location.hash=screen}
+function route(){const hash=location.hash.slice(1),screen=['forecast','compare','event','about'].includes(hash)?hash:'forecast';document.querySelectorAll('[data-screen]').forEach(el=>el.hidden=el.dataset.screen!==screen);document.querySelectorAll('nav a').forEach(el=>{if(el.hash==='#'+screen)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});const heading=$(screen+'-heading');heading.focus({preventScroll:true});window.scrollTo(0,0)}
+function buildHistory(){
+ $('history-rows').innerHTML=state.history.map((row,i)=>`<tr><td><strong>${row.name}</strong><small>${row.date} / ${row.type}</small><small id="row-status-${i}"></small></td>${['r','p','w'].map((key,j)=>`<td><input id="history-${i}-${key}" type="number" min="0" step="1" inputmode="numeric" aria-label="${['Регистраций','Пришли по регистрации','Без регистрации'][j]}: ${row.name}" data-row="${i}" data-field="${key}"></td>`).join('')}<td id="history-total-${i}"></td></tr>`).join('');
+ $('history-rows').querySelectorAll('input').forEach(input=>input.addEventListener('input',()=>{state.history[Number(input.dataset.row)][input.dataset.field]=input.value;persist();render()}));
+}
+function render(){
+ const h=stats(),f=forecast(),actual=facts(),saved=state.saved,locked=Boolean(saved),after=state.stage==='after';
+ document.querySelectorAll('[data-event-name]').forEach(el=>el.textContent=state.event.name||'Мероприятие');
+ setText('stage-label',after?'После мероприятия':'До мероприятия');$('finish-event').disabled=after;$('finish-event').textContent=after?'Итоги открыты':'Перейти к итогам →';
+ setValue('registrations',state.event.registrations);$('registrations').disabled=locked||after;
+ setText('event-context',`${state.event.type||'Тип не указан'} / ${dateText(state.event.date)}`);
+ const unknown=Boolean(state.event.type.trim())&&!h.complete.some(x=>x.type.trim().toLowerCase()===state.event.type.trim().toLowerCase());$('new-type').hidden=!unknown;
+ setText('forecast-value',f.value===undefined?'-':format(f.value));setText('forecast-unit',f.value===undefined?'':people(f.value));
+ const count=number(state.event.registrations);
+ const dots=f.value===undefined||!count||f.value>count?0:100;
+ const filled=Math.round(dots*f.value/(count||1));
+ $('seats').innerHTML=Array.from({length:dots},(_,i)=>i<filled?'<i></i>':'<i class="empty"></i>').join('');
+ setText('forecast-caption',f.value===undefined?'':count?'Явка по прогнозу - '+format(f.value/count*100)+'% от числа регистраций':'Оценка по гостям без регистрации');
+ $('forecast-problem').hidden=!f.error;setText('forecast-problem',f.error||'');
+ $('save-forecast').disabled=f.value===undefined||locked||after;$('save-manual').disabled=locked||after;$('manual-value').disabled=locked||after;
+ $('save-forecast').hidden=locked||after;setText('saved-note',saved?`Сохранено: ${format(saved.value)} ${people(saved.value)} / ${dateText(saved.at)}. ${saved.source}.`:(after?'После мероприятия сохранить исходный прогноз нельзя.':''));
+ setText('history-period',h.n?h.complete[0].date+' - '+h.complete[h.n-1].date:'Нет полных записей');setText('history-count',h.n);setText('history-attendance',`${format(h.p)} из ${format(h.r)}`);setText('history-noshow',h.r?format((h.r-h.p)/h.r*100)+'%':'Не рассчитывается');setText('history-walkins',h.n?`${format(h.w)} / ${h.n} = ${format(h.w/h.n)} чел.`:'Не рассчитывается');
+ const fields={'event-name':'name','event-date':'date','event-type':'type','event-room':'room','fact-registrations':'registrations','arrived':'arrived','walkins':'walkins'};
+ Object.entries(fields).forEach(([id,key])=>setValue(id,state.event[key]));
+ ['event-name','event-date','event-type'].forEach(id=>$(id).disabled=locked||after);$('fact-registrations').disabled=locked;
+ ['arrived','walkins'].forEach(id=>$(id).disabled=!after);$('save-facts').disabled=!after;
+ $('finish-event').hidden=after;setText('event-lock',locked?'Карточка и регистрации зафиксированы вместе с прогнозом. Помещение можно уточнить.':'Тип нужен для предупреждения о новом формате. В формуле он не учитывается.');
+ setText('fact-hint',after?'Внесите фактические числа. Итоги сохраняются отдельной кнопкой.':'Для учебной проверки нажмите «Перейти к итогам» вверху страницы.');
+ setText('fact-total',actual.valid?format(actual.total):'-');setText('fact-noshow',actual.valid&&actual.r?format((actual.r-actual.p)/actual.r*100)+'%':'Не рассчитывается');
+ h.rows.forEach((row,i)=>{['r','p','w'].forEach(key=>setValue(`history-${i}-${key}`,state.history[i][key]));setText(`history-total-${i}`,row.complete?format(row.p+row.w):'-');setText(`row-status-${i}`,row.complete?'':row.r===null||row.p===null||row.w===null?'Черновик':'Проверьте числа');});
+ const hasFact=after&&state.finalized&&actual.valid;
+ setText('compare-forecast',saved?format(saved.value):'-');setText('compare-fact',hasFact?format(actual.total):'-');setText('compare-error','-');setText('compare-error-unit','процентов');
+ setText('compare-saved',saved?`${saved.source}. Зафиксирован ${dateText(saved.at)}.`:'Прогноз заранее не зафиксирован.');
+ setText('compare-explanation','Ошибка = модуль разности прогноза и факта / факт × 100%.');
+ let status=!saved?'Прогноз заранее не зафиксирован. Ошибка не рассчитывается.':!hasFact?'Факт ещё не внесён. Сохраните полные итоги мероприятия.':'';
+ if(saved&&hasFact){const diff=Math.abs(saved.value-actual.total);setText('compare-error',format(actual.total?diff/actual.total*100:diff));setText('compare-error-unit',actual.total?'процентов':'человек');status=actual.total?'Прогноз сопоставлен с фактической явкой.':'Процент при нулевой явке не рассчитывается. Ошибка показана в людях.'}
+ setText('compare-status',status);$('compare-status').className='message '+(saved&&hasFact?'success':'');
+ setText('formula-example',f.value===undefined?(f.error||'Нет данных'):`${format(number(state.event.registrations))} × ${format(h.p)} / ${format(h.r)} + ${format(h.w)} / ${h.n} = ${format(f.value)} ${people(f.value)}`);
+}
+function saveForecast(manual){
+ if(state.stage!=='before'||state.saved)return tell('Исходный прогноз уже зафиксирован или мероприятие завершено.','warning');
+ if(!state.event.name.trim()||!state.event.type.trim()||!state.event.date||!Number.isFinite(number(state.event.registrations)))return tell('Заполните название, тип, дату и число регистраций в карточке.','warning');
+ const value=manual?number($('manual-value').value):forecast().value;
+ if(!Number.isFinite(value))return tell(manual?'Укажите целое неотрицательное число для ручной оценки.':forecast().error,'warning');
+ state.saved={value,at:new Date().toISOString(),source:manual?'Ручная оценка':'Расчёт по истории'};persist();render();go('event');tell('Прогноз сохранён. Для ввода явки выберите «Перейти к итогам».','success');
+}
+$('forecast-form').addEventListener('submit',event=>{event.preventDefault();saveForecast(false)});
+$('save-manual').addEventListener('click',()=>saveForecast(true));
+$('registrations').addEventListener('input',()=>{if(state.saved||state.stage==='after')return;state.event.registrations=$('registrations').value;state.finalized=false;persist();render()});
+const bindings={'event-name':'name','event-date':'date','event-type':'type','event-room':'room','fact-registrations':'registrations','arrived':'arrived','walkins':'walkins'};
+Object.entries(bindings).forEach(([id,key])=>$(id).addEventListener('input',()=>{if($(id).disabled)return;state.event[key]=$(id).value;if(['registrations','arrived','walkins'].includes(key))state.finalized=false;persist();render()}));
+$('finish-event').addEventListener('click',()=>{if(state.stage==='after')return;if(!state.saved&&!confirm('Прогноз не сохранён. Перейти к итогам без сравнения?'))return;state.stage='after';persist();render();go('event');tell('Мероприятие завершено. Внесите итоги.');});
+$('event-form').addEventListener('submit',event=>{event.preventDefault();if(state.stage!=='after')return tell('Сначала переключитесь на этап после мероприятия.','warning');const f=facts();if(f.empty){state.finalized=false;persist();render();return tell('Черновик сохранён. Заполните все числовые поля: пустое поле не считается нулём.','warning')}if(!f.valid)return tell('Введите целые неотрицательные числа. Пришедших по регистрации не может быть больше зарегистрированных.','warning');state.finalized=true;persist();render();go('compare');tell('Итоги сохранены.','success')});
+$('reset').addEventListener('click',()=>{if(!confirm('Сбросить изменения и начать учебный пример заново?'))return;state=initialState();$('manual-value').value='';buildHistory();persist();render();go('forecast');tell('Загружен исходный учебный пример.');});
+document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>tell('')));window.addEventListener('hashchange',route);buildHistory();render();route();
+</script>
+</body>
+</html>
+
